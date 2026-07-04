@@ -1,0 +1,35 @@
+﻿Solution মানে container
+একটা Solution হলো বড় folder/container, যার ভিতরে এক বা একাধিক Project থাকতে পারে।
+Project মানে actual app/library
+একটা Project হলো actual buildable unit। মানে যেটা run/build করা যায়, অথবা অন্য project থেকে use করা যা
+
+BankManagementSystem.sln        -> Solution
+│
+├── BankManagementSystem.ConsoleApp
+│   └── Console app project
+│
+├── BankManagementSystem.Domain
+│   └── Class library project
+│
+├── BankManagementSystem.Application
+│   └── Class library project
+│
+├── BankManagementSystem.Infrastructure
+│   └── Class library project
+│
+└── BankManagementSystem.Api
+    └── Web API project
+
+    Solution -> Projects
+Project -> Files/Folders/Classes
+Solution 'Bank Management System'
+│
+└── Project 'Bank Management System'
+    ├── Program.cs
+    ├── Classes
+    │   ├── Customer.cs
+    │   ├── BankAccount.cs
+    │   └── Transaction.cs
+    └── Types
+        └── TransactionType.cs
+
