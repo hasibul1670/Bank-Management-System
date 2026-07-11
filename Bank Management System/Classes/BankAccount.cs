@@ -25,12 +25,12 @@ namespace Bank_Management_System.Classes
 
         }
 
-        public void Deposit(decimal amount)
+        public bool Deposit(decimal amount)
         {
             if (amount <= 0)
             {
                 Console.WriteLine("Deposit Amount must be positive");
-                return;
+                return false;
             }
             Balance += amount;
             _t.Add(new Transaction
@@ -40,19 +40,20 @@ namespace Bank_Management_System.Classes
                 Type = TransactionType.Deposit,
                 CreatedAt = DateTime.Now,
             });
+            return true;
         }
 
-        public void Withdraw(decimal amount)
+        public bool Withdraw(decimal amount)
         {
             if (amount <=0)
             {
                 Console.WriteLine("Withdraw amount must be Positive.");
-                return;
+                return false;
             }
             if (amount > Balance)
             {
                 Console.WriteLine("Insufficient balance.");
-                return;
+                return true;
             }
 
             Balance -= amount;
@@ -63,6 +64,7 @@ namespace Bank_Management_System.Classes
                 Type = TransactionType.Withdraw,
                 CreatedAt = DateTime.Now,
             });
+            return true;
         }
 
         public void ShowAccountInfo()

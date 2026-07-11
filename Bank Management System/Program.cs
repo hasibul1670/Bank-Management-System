@@ -32,6 +32,14 @@ found?.ShowAccountInfo();
 
 Console.WriteLine("Transaction History........");
 
+bool IsDepositSuccess=b1.Deposit(-1000);
+
+Console.WriteLine(IsDepositSuccess ? "Deposit Success" : "Deposite Failed");
+
+bool IsWithdrawSuccess=b2.Withdraw(-1000);
+Console.WriteLine(IsWithdrawSuccess ? "Withdraw Success" : "Withdraw Failed");
+
+
 //foreach (Transaction t in b1.Transactions)
 //{
 //    Console.WriteLine($"{t.Id}.{ t.Type} - {t.Amount} - {t.CreatedAt}");
