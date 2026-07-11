@@ -10,16 +10,30 @@ namespace Bank_Management_System.Classes
     internal class BankAccount
     {
 
-        public string AccountNumber { get; set; }
-        public Customer Owner { get; set; }
+        public string AccountNumber { get; private set; }
+        public Customer Owner { get; private set; }
         public decimal Balance { get; private set; }
 
-        public List<Transaction> Transactions { get; set; } = new List<Transaction>();
+        //public List<Transaction> Transactions { get; private set; } = new List<Transaction>();
+        private readonly List<Transaction> _t = new List<Transaction>();
+        public IReadOnlyList<Transaction> Transactions => _t;
+
+        public BankAccount(string accountNumber, Customer owner)
+        {
+            AccountNumber = accountNumber;
+            Owner = owner;
+
+        }
 
         public void Deposit(decimal amount)
         {
+            if (amount <= 0)
+            {
+                Console.WriteLine("Deposit Amount must be positive");
+                return;
+            }
             Balance += amount;
-            Transactions.Add(new Transaction
+            _t.Add(new Transaction
             {
                 Id = Transactions.Count + 1,
                 Amount = amount,
@@ -30,6 +44,11 @@ namespace Bank_Management_System.Classes
 
         public void Withdraw(decimal amount)
         {
+            if (amount <=0)
+            {
+                Console.WriteLine("Withdraw amount must be Positive.");
+                return;
+            }
             if (amount > Balance)
             {
                 Console.WriteLine("Insufficient balance.");
@@ -37,7 +56,7 @@ namespace Bank_Management_System.Classes
             }
 
             Balance -= amount;
-            Transactions.Add(new Transaction
+            _t.Add(new Transaction
             {
                 Id = Transactions.Count + 1,
                 Amount = amount,
@@ -56,4 +75,6 @@ namespace Bank_Management_System.Classes
 
 
     }
+
+   
 }
