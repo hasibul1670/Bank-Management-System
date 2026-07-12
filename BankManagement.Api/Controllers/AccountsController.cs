@@ -9,7 +9,7 @@ namespace BankManagement.Api.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            return Ok("Bank Account API working v2");
+            return Ok("Bank Account API working v2 !!");
         }
     }
 }
