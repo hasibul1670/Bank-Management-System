@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="Bank Management System/Bank Management System.csproj" />
+  <Project Path="Bank Management System/BankManagement.Console.csproj" />
   <Project Path="BankManagement.Api/BankManagement.Api.csproj" Id="db36a536-0d50-4204-a38d-52da6d64c405" />
 </Solution>
